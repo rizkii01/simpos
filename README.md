@@ -77,4 +77,10 @@ Web: `http://localhost:5173`
 - Koreksi catatan penting wajib alasan + audit log.
 - Sistem **bukan** alat keputusan klinis/diagnosis.
 - Notifikasi tidak boleh memuat detail kesehatan.
-# simpos
+
+## Deploy frontend (statis)
+
+Untuk Vercel / Cloudflare Pages, atur **Root Directory = `frontend`**, **Build Command = `npm run build`**, **Output = `dist`**, Node 22. SPA fallback sudah disiapkan lewat `frontend/vercel.json` dan `frontend/public/_redirects`.
+
+Mock API (MSW + data dummy) aktif secara default di dev maupun build produksi agar UAT bisa langsung dijalankan. Saat backend Laravel siap, set `VITE_USE_MOCK=false` dan `VITE_API_BASE_URL` ke URL API di platform deploy.
+

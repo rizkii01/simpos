@@ -6,7 +6,8 @@ import App from '@/App'
 import './index.css'
 
 async function bootstrap() {
-  if (import.meta.env.DEV && import.meta.env.VITE_USE_MOCK !== 'false') {
+  // Mock API aktif default untuk UAT (dev & deploy statis). Set VITE_USE_MOCK=false saat backend live.
+  if (import.meta.env.VITE_USE_MOCK !== 'false') {
     await startMockApi()
   }
   createRoot(document.getElementById('root')!).render(
